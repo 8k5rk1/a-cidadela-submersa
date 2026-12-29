@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Cidadela Submersa — Site Oficial | Metroidvania 2D Abissal</title>
+  <meta name="description" content="Baixe A Cidadela Submersa — Metroidvania 2D artesanal de ação, exploração subaquática, combate frame-accurate e cartografia desenhada à mão feito em Godot 4." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A Cidadela Submersa — Metroidvania 2D Abissal" />
+  <meta property="og:description" content="Desça às ruínas de bronze engolidas pelo oceano. 6 biomas interconectados, 2 chefes multifase, cartografia desenhada à mão e download gratuito para Godot 4." />
+  <meta property="og:url" content="https://8k5rk1.github.io/a-cidadela-submersa/" />
+  <meta property="og:image" content="https://8k5rk1.github.io/a-cidadela-submersa/assets/screenshots/shot_hub.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#050D12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="abyss-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ornate Fixed Top Nav -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-crest" aria-hidden="true">❖</span>
+        <span class="brand-name">A CIDADELA SUBMERSA</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#biomas">Biomas</a>
+        <a href="#combate">Combate & Relíquias</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#baixar" class="nav-cta">Baixar v1.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">CRÔNICAS DO SINO DE MERGULHO · METROIDVANIA 2D EM GODOT 4</p>
+
+        <svg class="flourish" viewBox="0 0 420 26" aria-hidden="true">
+          <line x1="18" y1="13" x2="188" y2="13" stroke="#C9A66B" stroke-width="1.4" />
+          <line x1="232" y1="13" x2="402" y2="13" stroke="#C9A66B" stroke-width="1.4" />
+          <polygon points="210,3 222,13 210,23 198,13" fill="#FFB703" stroke="#C9A66B" stroke-width="1.4" />
+          <polygon points="8,13 20,9 24,13 20,17" fill="#C9A66B" />
+          <polygon points="412,13 400,9 396,13 400,17" fill="#C9A66B" />
+          <circle cx="110" cy="13" r="2.8" fill="#2EC4B6" />
+          <circle cx="310" cy="13" r="2.8" fill="#2EC4B6" />
+        </svg>
+
+        <h1 class="hero-title">A CIDADELA SUBMERSA</h1>
+        <p class="hero-lead">
+          Desça às ruínas de bronze engolidas pelo oceano. Alterne entre terra firme e correntezas abissais,
+          domine o <em>Parry de Pressão</em>, cartografe câmaras drenáveis em tempo real e desperte
+          <strong>O Leviatã de Bronze</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="downloads/A-Cidadela-Submersa-v1.0.zip" download="A-Cidadela-Submersa-v1.0.zip" class="btn-primary" id="hero-download-btn">
+            <span class="btn-icon">⬇</span>
+            <span>Baixar Agora (v1.0)</span>
+            <span class="btn-meta">ZIP · 122 KB · Godot 4</span>
+          </a>
+          <a href="#galeria" class="btn-secondary">Explorar Capturas Reais</a>
+        </div>
+
+        <div class="hero-frame">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <img src="assets/screenshots/shot_hub.png" alt="O Mergulhador Arcano no Sino de Mergulho em A Cidadela Submersa" />
+          <div class="hero-frame-caption">
+            <span>❖ Captura direta do Godot 4.8 — Hub Central: O Sino de Mergulho</span>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat">
+            <strong>6 Biomas</strong>
+            <span>Mundo interconectado + atalhos loop-back</span>
+          </div>
+          <div class="stat">
+            <strong>2 Chefes Multifase</strong>
+            <span>Guardião do Aqueduto & Leviatã de Bronze</span>
+          </div>
+          <div class="stat">
+            <strong>100% Remapeável</strong>
+            <span>Teclado + Gamepad com troca de conflitos</span>
+          </div>
+          <div class="stat">
+            <strong>60 FPS Nativo</strong>
+            <span>Iluminação 2D, Caústicas & Áudio Subaquático</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BIOME CARTOGRAPHY EXPLORER -->
+    <section id="biomas" class="section">
+      <div class="section-header">
+        <p class="eyebrow">CARTOGRAFIA DAS PROFUNDEZAS</p>
+        <h2>Seis Câmaras Interconectadas</h2>
+        <svg class="flourish small" viewBox="0 0 320 20" aria-hidden="true">
+          <line x1="12" y1="10" x2="144" y2="10" stroke="#C9A66B" stroke-width="1.2" />
+          <line x1="176" y1="10" x2="308" y2="10" stroke="#C9A66B" stroke-width="1.2" />
+          <polygon points="160,2 169,10 160,18 151,10" fill="#2EC4B6" />
+        </svg>
+      </div>
+
+      <div class="biome-explorer">
+        <div class="biome-tabs" role="tablist" aria-label="Biomas da Cidadela">
+          <button class="biome-tab active" data-biome="hub" role="tab" aria-selected="true">I. O Sino de Mergulho</button>
+          <button class="biome-tab" data-biome="pier" role="tab" aria-selected="false">II. Cais Quebrado</button>
+          <button class="biome-tab" data-biome="coral" role="tab" aria-selected="false">III. Galeria dos Corais</button>
+          <button class="biome-tab" data-biome="aqueduct" role="tab" aria-selected="false">IV. Aquedutos de Bronze</button>
+          <button class="biome-tab" data-biome="fossa" role="tab" aria-selected="false">V. Fossa do 1º Farol</button>
+          <button class="biome-tab" data-biome="sanctuary" role="tab" aria-selected="false">VI. Santuário do Leviatã</button>
+        </div>
+
+        <div class="biome-card" id="biome-detail">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="biome-badge" id="biome-badge">HUB CENTRAL · ZONA SEGURA</div>
+          <h3 id="biome-title">O Sino de Mergulho</h3>
+          <p id="biome-desc">
+            Refúgio suspenso por correntes colossais. Converse com o Velho Calisto, grave seu progresso atomicamente,
+            combine Amuletos nos Entalhes do traje e ative Bênçãos Roguelite na Fenda Abissal.
+          </p>
+          <ul class="biome-highlights" id="biome-highlights">
+            <li>✦ Descanso, restauração de Casco/O₂ e salvamento atômico com backup automático</li>
+            <li>✦ Altar da Fenda Abissal para modificadores temporários de build</li>
+            <li>✦ Escotilha de atalho loop-back conectada aos Aquedutos de Bronze</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBAT, ABILITIES & CHARMS -->
+    <section id="combate" class="section alt-surface">
+      <div class="section-header">
+        <p class="eyebrow">COMBATE TÉCNICO & PROGRESSÃO POR MISSÕES</p>
+        <h2>Relíquias do Mergulhador Arcano</h2>
+        <svg class="flourish small" viewBox="0 0 320 20" aria-hidden="true">
+          <line x1="12" y1="10" x2="144" y2="10" stroke="#C9A66B" stroke-width="1.2" />
+          <line x1="176" y1="10" x2="308" y2="10" stroke="#C9A66B" stroke-width="1.2" />
+          <polygon points="160,2 169,10 160,18 151,10" fill="#FFB703" />
+        </svg>
+      </div>
+
+      <div class="features-grid">
+        <article class="ornate-card">
+          <div class="card-sigil gold">⚓</div>
+          <h3>Arpão de Ancoragem</h3>
+          <p>Desbloqueado na Missão I. Puxa o mergulhador até âncoras de bronze suspensas no ar ou arrasta inimigos leves para o alcance da lâmina.</p>
+          <span class="key-pill">Tecla [E] · Gamepad (RT)</span>
+        </article>
+
+        <article class="ornate-card">
+          <div class="card-sigil teal">»</div>
+          <h3>Propulsor de Cavitação</h3>
+          <p>Dash invulnerável (0.18s i-frames) com rastros translúcidos que estilhaça barreiras de coral petrificado e abre rotas verticais.</p>
+          <span class="key-pill">Tecla [Shift] · Gamepad (RB)</span>
+        </article>
+
+        <article class="ornate-card">
+          <div class="card-sigil magenta">◎</div>
+          <h3>Sino de Ressonância</h3>
+          <p>Onda sônica abissal que dissolve paredes secretas ilusórias, ativa cristais e atordoa inimigos blindados para golpes críticos.</p>
+          <span class="key-pill">Tecla [R] · Gamepad (B)</span>
+        </article>
+
+        <article class="ornate-card">
+          <div class="card-sigil ivory">✦</div>
+          <h3>Foco de Pressão & Parry</h3>
+          <p>Apare golpes no frame exato (hitstop de 6 frames + contra-ataque crítico) e segure [Q] para canalizar o Vaso e costurar máscaras de Casco.</p>
+          <span class="key-pill">Parry [L] · Foco [Q]</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- REAL IN-GAME SCREENSHOT GALLERY -->
+    <section id="galeria" class="section">
+      <div class="section-header">
+        <p class="eyebrow">CAPTURAS REAIS DO JOGO</p>
+        <h2>Galeria da Cidadela</h2>
+        <svg class="flourish small" viewBox="0 0 320 20" aria-hidden="true">
+          <line x1="12" y1="10" x2="144" y2="10" stroke="#C9A66B" stroke-width="1.2" />
+          <line x1="176" y1="10" x2="308" y2="10" stroke="#C9A66B" stroke-width="1.2" />
+          <polygon points="160,2 169,10 160,18 151,10" fill="#2EC4B6" />
+        </svg>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item" data-src="assets/screenshots/shot_title.png" data-cap="Tela Inicial artesanal com tipografia serifada e 3 slots de salvamento atômico.">
+          <img src="assets/screenshots/shot_title.png" alt="Tela inicial de A Cidadela Submersa" loading="lazy" />
+          <figcaption>Tela Inicial & 3 Slots Atômicos</figcaption>
+        </figure>
+        <figure class="gallery-item" data-src="assets/screenshots/shot_hub.png" data-cap="O Mergulhador Arcano com capa física em tempo real, Vaso de Energia líquido e Máscaras de Casco.">
+          <img src="assets/screenshots/shot_hub.png" alt="Hub Central com novo protagonista e capa abissal" loading="lazy" />
+          <figcaption>Mergulhador Arcano & HUD Diegética</figcaption>
+        </figure>
+        <figure class="gallery-item" data-src="assets/screenshots/shot_map.png" data-cap="Carta da Cidadela desenhada à mão com silhuetas orgânicas, Rosa dos Ventos, selos e pinos manuais.">
+          <img src="assets/screenshots/shot_map.png" alt="Mapa cartográfico desenhado à mão" loading="lazy" />
+          <figcaption>Carta Cartográfica (Estilo Hollow Knight)</figcaption>
+        </figure>
+        <figure class="gallery-item" data-src="assets/screenshots/shot_leviathan.png" data-cap="6º Bioma: Santuário Abissal — confronto contra o chefe final O Leviatã de Bronze.">
+          <img src="assets/screenshots/shot_leviathan.png" alt="Chefe final O Leviatã de Bronze no Santuário Abissal" loading="lazy" />
+          <figcaption>Chefe Final: O Leviatã de Bronze</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD & HOW TO PLAY -->
+    <section id="baixar" class="section download-section">
+      <div class="download-box">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+
+        <p class="eyebrow">EDIÇÃO COMPLETA v1.0 · GRATUITO</p>
+        <h2>Baixe A Cidadela Submersa</h2>
+        <p class="download-sub">
+          Pacote completo do projeto Godot 4 (código-fonte aberto em GDScript 4, cenas <code>.tscn</code>, shaders de caústicas e áudio procedural integrado — sem dependências externas).
+        </p>
+
+        <div class="download-cta-wrap">
+          <a href="downloads/A-Cidadela-Submersa-v1.0.zip" download="A-Cidadela-Submersa-v1.0.zip" class="btn-primary large" id="main-download-btn">
+            <span class="btn-icon">⬇</span>
+            <span>Baixar A-Cidadela-Submersa-v1.0.zip</span>
+            <span class="btn-meta">122 KB · SHA-256: 1D8838A7...</span>
+          </a>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">I</span>
+            <h4>Extraia o arquivo ZIP</h4>
+            <p>Descompacte <code>A-Cidadela-Submersa-v1.0.zip</code> em qualquer pasta do seu computador.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">II</span>
+            <h4>Abra no Godot 4.x</h4>
+            <p>Importe o arquivo <code>project.godot</code> no <a href="https://godotengine.org/download" target="_blank" rel="noopener">Godot Engine 4.5+ / 4.8</a>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">III</span>
+            <h4>Aperte F5 ou Exporte .EXE</h4>
+            <p>Pressione <strong>F5</strong> para jogar instantaneamente (ou exporte um executável Windows/Linux/macOS em <em>Projeto → Exportar</em>).</p>
+          </div>
+        </div>
+
+        <div class="controls-mini">
+          <span><strong>Mover/Nadar:</strong> A / D / W / S</span>
+          <span><strong>Pular / Wall Jump:</strong> Espaço</span>
+          <span><strong>Combo / Pogo:</strong> J</span>
+          <span><strong>Pesado / Carregado:</strong> K</span>
+          <span><strong>Parry:</strong> L</span>
+          <span><strong>Foco (Curar):</strong> Q</span>
+          <span><strong>Propulsor:</strong> Shift</span>
+          <span><strong>Arpão:</strong> E</span>
+          <span><strong>Sino:</strong> R</span>
+          <span><strong>Carta:</strong> M</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>❖ A Cidadela Submersa — Metroidvania 2D em Godot 4.8 · <a href="https://github.com/8k5rk1/a-cidadela-submersa" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Repositório Oficial</a> ❖</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Fechar imagem">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-cap"></p>
+  </div>
+
+  <!-- Download confirmation whisper -->
+  <div id="download-toast" class="download-toast" hidden>
+    ❖ Download de <strong>A-Cidadela-Submersa-v1.0.zip</strong> iniciado!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
