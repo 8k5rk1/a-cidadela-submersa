@@ -71,6 +71,13 @@ body {
 }
 
 .brand-crest { color: var(--gold); font-size: 18px; }
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(46, 196, 182, 0.35);
+}
 
 .nav-links {
   display: flex;
@@ -484,6 +491,35 @@ body {
 }
 
 .download-cta-wrap { margin-bottom: 38px; }
+
+.app-badge-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.app-icon-preview {
+  width: 112px;
+  height: 112px;
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 28px rgba(46, 196, 182, 0.28);
+  transition: transform 0.25s ease;
+}
+
+.app-icon-preview:hover { transform: scale(1.04); }
+
+.source-alt {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.source-alt a {
+  color: var(--bronze);
+  text-decoration: underline;
+}
+
+.source-alt a:hover { color: var(--gold); }
 
 .steps-grid {
   display: grid;
