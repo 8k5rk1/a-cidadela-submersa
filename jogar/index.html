@@ -71,7 +71,8 @@ body {
 }
 
 #status-progress { bottom: 10%; width: min(380px, 72%); height: 8px; margin: 0 auto; accent-color: #2EC4B6; }
-#mobile-bar { position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); z-index: 99; display: flex; gap: 6px; }
+#mobile-bar { position: fixed; top: max(6px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 99; display: flex; gap: 6px; opacity: 0.78; }
+#mobile-bar:hover { opacity: 1.0; }
 .m-btn { background: rgba(7, 19, 26, 0.72); border: 1px solid rgba(201, 166, 107, 0.65); color: #ECE5D6; font-family: Georgia, serif; font-size: 12px; padding: 5px 10px; border-radius: 4px; text-decoration: none; cursor: pointer; backdrop-filter: blur(4px); }
 .m-btn:hover { border-color: #FFB703; color: #FFB703; }
 #install-pwa-btn[hidden], #pwa-update-banner[hidden] { display: none; }
@@ -113,7 +114,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1737052,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1737660,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
