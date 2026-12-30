@@ -1,8 +1,8 @@
 {
-  "version": "1.3.0",
-  "build": "6",
-  "release_tag": "v1.3.0",
-  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.3.0/A-Cidadela-Submersa-Windows-v1.3.zip",
+  "version": "1.4.0",
+  "build": "7",
+  "release_tag": "v1.4.0",
+  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.4.0/A-Cidadela-Submersa-Windows-v1.4.zip",
   "web_url": "https://8k5rk1.github.io/a-cidadela-submersa/jogar/",
-  "notes": "Grande atualização Mobile: botão de Arpão corrigido, botão Fechar Mapa + zoom/pinos por toque, HUD 100% adaptada sem teclas de PC no celular e remoção completa da barra de Site no app."
+  "notes": "História oficial completa (Prólogo cinematográfico + 4 Crônicas de Bronze + diálogos finais) e Final Jogável com Coração da Cidadela, 2 Finais, Créditos, Estatísticas e selo [ZERADO]!"
 }
