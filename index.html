@@ -33,6 +33,7 @@
         <a href="#biomas">Biomas</a>
         <a href="#combate">Combate & Relíquias</a>
         <a href="#galeria">Galeria</a>
+        <a href="jogar/" class="nav-play">📱 Celular / Jogar</a>
         <a href="#baixar" class="nav-cta">Baixar v1.0</a>
       </nav>
     </div>
@@ -42,7 +43,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">APLICATIVO WINDOWS 64-BIT · METROIDVANIA 2D ABISSAL</p>
+        <p class="eyebrow">WINDOWS (.EXE) · CELULAR (ANDROID &amp; IPHONE) · METROIDVANIA 2D</p>
 
         <svg class="flourish" viewBox="0 0 420 26" aria-hidden="true">
           <line x1="18" y1="13" x2="188" y2="13" stroke="#C9A66B" stroke-width="1.4" />
@@ -62,12 +63,15 @@
         </p>
 
         <div class="hero-actions">
-          <a href="https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.0.0/A-Cidadela-Submersa-Windows-v1.0.zip" class="btn-primary" id="hero-download-btn">
-            <span class="btn-icon">⬇</span>
-            <span>Baixar Jogo (Windows .EXE)</span>
-            <span class="btn-meta">v1.0 · 39.3 MB · Pronto para Jogar</span>
+          <a href="jogar/" class="btn-primary mobile-play-btn">
+            <span class="btn-icon">▶</span>
+            <span>Jogar no Celular / Navegador</span>
+            <span class="btn-meta">Android · iPhone · PC · Touch</span>
           </a>
-          <a href="#galeria" class="btn-secondary">Explorar Capturas Reais</a>
+          <a href="https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.0.0/A-Cidadela-Submersa-Windows-v1.0.zip" class="btn-secondary" id="hero-download-btn">
+            <span class="btn-icon">⬇</span>
+            <span>Baixar App Windows (.EXE · 39 MB)</span>
+          </a>
         </div>
 
         <div class="hero-frame">
@@ -224,38 +228,61 @@
         <div class="app-badge-header">
           <img src="assets/icon.png" alt="Ícone oficial do aplicativo A Cidadela Submersa" class="app-icon-preview" />
         </div>
-        <p class="eyebrow">APLICATIVO OFICIAL WINDOWS 64-BIT · GRATUITO</p>
-        <h2>Baixe A Cidadela Submersa</h2>
+        <p class="eyebrow">PC WINDOWS &amp; CELULAR (ANDROID / IPHONE) · GRATUITO</p>
+        <h2>Jogue ou Baixe A Cidadela Submersa</h2>
         <p class="download-sub">
-          Executável completo e independente (<code>A-Cidadela-Submersa.exe</code>) com ícone oficial, tela de abertura, áudio procedural e todos os 6 biomas embutidos — <strong>não precisa instalar Godot nem nenhum programa extra</strong>.
+          Escolha sua plataforma: jogue instantaneamente no <strong>Celular (Android e iPhone)</strong> com controles touch na tela e instalação na Tela Inicial, ou baixe o aplicativo independente <code>A-Cidadela-Submersa.exe</code> para Windows.
         </p>
 
-        <div class="download-cta-wrap">
-          <a href="https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.0.0/A-Cidadela-Submersa-Windows-v1.0.zip" class="btn-primary large" id="main-download-btn">
-            <span class="btn-icon">⬇</span>
-            <span>Baixar para Windows (.EXE)</span>
-            <span class="btn-meta">39.3 MB · Windows 10/11 (64-bit)</span>
-          </a>
-          <p class="source-alt">
-            Desenvolvedor? <a href="downloads/A-Cidadela-Submersa-v1.0.zip" download="A-Cidadela-Submersa-v1.0.zip">Baixar também o projeto-fonte Godot 4 (122 KB)</a>
-          </p>
+        <div class="platform-grid">
+          <div class="platform-card featured">
+            <span class="platform-tag">📱 CELULAR (ANDROID &amp; IPHONE) + NAVEGADOR</span>
+            <h3>Versão Mobile / App Web (PWA)</h3>
+            <p>Controles multi-touch na tela (analógico virtual + botões de combate), modo paisagem em tela cheia, ícone oficial na Tela Inicial e <strong>sem nenhum aviso de segurança</strong>.</p>
+            <a href="jogar/" class="btn-primary">
+              <span class="btn-icon">▶</span>
+              <span>Jogar / Instalar no Celular</span>
+            </a>
+            <ul class="platform-tips">
+              <li><strong>Android (Chrome):</strong> Abra o jogo e toque em <em>📲 Instalar App</em> (ou menu ⋮ → <em>Instalar aplicativo</em>).</li>
+              <li><strong>iPhone (Safari):</strong> Abra o jogo, toque em <em>Compartilhar</em> → <em>Adicionar à Tela de Início</em>.</li>
+            </ul>
+          </div>
+
+          <div class="platform-card">
+            <span class="platform-tag">💻 WINDOWS 10 / 11 (64-BIT)</span>
+            <h3>Aplicativo Desktop (.EXE)</h3>
+            <p>Executável único (<code>A-Cidadela-Submersa.exe</code>) com ícone do mergulhador, tela de abertura e todos os 6 biomas embutidos — não precisa instalar Godot.</p>
+            <a href="https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.0.0/A-Cidadela-Submersa-Windows-v1.0.zip" class="btn-secondary win-dl-btn" id="main-download-btn">
+              <span class="btn-icon">⬇</span>
+              <span>Baixar Windows (.EXE · 39.3 MB)</span>
+            </a>
+            <div class="smartscreen-box">
+              <strong>🛡 Apareceu "O Windows protegeu o computador"?</strong>
+              <p>Como o jogo é indie e recém-publicado (sem assinatura paga da Microsoft), o SmartScreen exibe esse aviso padrão. Para abrir: clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>. Se preferir evitar o aviso, use a versão acima direto no navegador!</p>
+            </div>
+          </div>
         </div>
+
+        <p class="source-alt">
+          Desenvolvedor? <a href="downloads/A-Cidadela-Submersa-v1.0.zip" download="A-Cidadela-Submersa-v1.0.zip">Baixar também o projeto-fonte Godot 4 (122 KB)</a>
+        </p>
 
         <div class="steps-grid">
           <div class="step-card">
             <span class="step-num">I</span>
-            <h4>Baixe o Aplicativo</h4>
-            <p>Clique no botão acima para baixar <code>A-Cidadela-Submersa-Windows-v1.0.zip</code> (39.3 MB).</p>
+            <h4>No Celular</h4>
+            <p>Toque em <strong>Jogar / Instalar no Celular</strong>, gire o aparelho na horizontal e use o analógico virtual à esquerda.</p>
           </div>
           <div class="step-card">
             <span class="step-num">II</span>
-            <h4>Extraia em qualquer pasta</h4>
-            <p>Clique com o botão direito no ZIP e escolha <strong>Extrair Tudo</strong> para liberar o aplicativo.</p>
+            <h4>No Windows</h4>
+            <p>Extraia o arquivo ZIP, dê duplo clique em <code>A-Cidadela-Submersa.exe</code> e clique em <em>Mais informações → Executar assim mesmo</em>.</p>
           </div>
           <div class="step-card">
             <span class="step-num">III</span>
-            <h4>Clique e Jogue</h4>
-            <p>Dê duplo clique em <code>A-Cidadela-Submersa.exe</code> com o ícone do mergulhador e mergulhe na Cidadela!</p>
+            <h4>Progresso Salvo</h4>
+            <p>Seus 3 slots de save e o mapa cartográfico ficam salvos automaticamente no aparelho ou PC.</p>
           </div>
         </div>
 
