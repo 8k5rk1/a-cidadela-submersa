@@ -224,19 +224,20 @@ const engine = new Engine(GODOT_CONFIG);
 			if (!res.ok) return;
 			const data = await res.json();
 			const remoteVer = String(data.version || '').trim();
+			const remoteKey = remoteVer + ':' + String(data.build || '1').trim();
 			if (!remoteVer) return;
-			const savedVer = localStorage.getItem(LOCAL_VER_KEY);
-			if (!savedVer) {
-				localStorage.setItem(LOCAL_VER_KEY, remoteVer);
+			const savedKey = localStorage.getItem(LOCAL_VER_KEY);
+			if (!savedKey) {
+				localStorage.setItem(LOCAL_VER_KEY, remoteKey);
 				return;
 			}
-			if (savedVer !== remoteVer) {
+			if (savedKey !== remoteKey) {
 				const banner = document.getElementById('pwa-update-banner');
 				if (banner) {
 					banner.textContent = '❖ Atualização v' + remoteVer + ' encontrada — atualizando automaticamente...';
 					banner.hidden = false;
 				}
-				localStorage.setItem(LOCAL_VER_KEY, remoteVer);
+				localStorage.setItem(LOCAL_VER_KEY, remoteKey);
 				if ('caches' in window) {
 					const keys = await caches.keys();
 					await Promise.all(keys.map(k => caches.delete(k)));
