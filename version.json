@@ -1,0 +1,7 @@
+{
+  "version": "1.1.0",
+  "release_tag": "v1.1.0",
+  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.1.0/A-Cidadela-Submersa-Windows-v1.1.zip",
+  "web_url": "https://8k5rk1.github.io/a-cidadela-submersa/jogar/",
+  "notes": "Otimização massiva de FPS (substituição de 58+ PointLight2D por GlowSprite aditivo + culling de tela), controles touch otimizados e sistema de atualização automática."
+}

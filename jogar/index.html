@@ -2,12 +2,8 @@
 <html lang="pt-BR">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-		<meta name="theme-color" content="#050d12">
-		<meta name="apple-mobile-web-app-capable" content="yes">
-		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-		<meta name="apple-mobile-web-app-title" content="Cidadela">
-		<title>A Cidadela Submersa — Jogar no Celular &amp; PC</title>
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#050d12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cidadela">
+		<title>A Cidadela Submersa — Celular &amp; PC (v1.1)</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -42,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #040b10;
+	background-color: #242424;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -74,38 +70,12 @@ body {
 	display: none;
 }
 
-#status-progress {
-	bottom: 10%;
-	width: min(380px, 72%);
-	height: 8px;
-	margin: 0 auto;
-	accent-color: #2EC4B6;
-}
-
-#mobile-bar {
-	position: fixed;
-	top: max(8px, env(safe-area-inset-top));
-	left: max(8px, env(safe-area-inset-left));
-	z-index: 99;
-	display: flex;
-	gap: 6px;
-}
-
-.m-btn {
-	background: rgba(7, 19, 26, 0.72);
-	border: 1px solid rgba(201, 166, 107, 0.65);
-	color: #ECE5D6;
-	font-family: Georgia, serif;
-	font-size: 12px;
-	padding: 5px 10px;
-	border-radius: 4px;
-	text-decoration: none;
-	cursor: pointer;
-	backdrop-filter: blur(4px);
-}
-
+#status-progress { bottom: 10%; width: min(380px, 72%); height: 8px; margin: 0 auto; accent-color: #2EC4B6; }
+#mobile-bar { position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); z-index: 99; display: flex; gap: 6px; }
+.m-btn { background: rgba(7, 19, 26, 0.72); border: 1px solid rgba(201, 166, 107, 0.65); color: #ECE5D6; font-family: Georgia, serif; font-size: 12px; padding: 5px 10px; border-radius: 4px; text-decoration: none; cursor: pointer; backdrop-filter: blur(4px); }
 .m-btn:hover { border-color: #FFB703; color: #FFB703; }
-#install-pwa-btn[hidden] { display: none; }
+#install-pwa-btn[hidden], #pwa-update-banner[hidden] { display: none; }
+#pwa-update-banner { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 120; background: rgba(7, 19, 26, 0.96); border: 2px solid #FFB703; color: #F0F7FA; padding: 10px 18px; border-radius: 6px; font-family: Georgia, serif; font-size: 14px; box-shadow: 0 10px 28px rgba(0,0,0,0.75); }
 
 #status-notice {
 	background-color: #5b3943;
@@ -126,12 +96,7 @@ body {
 <link rel="manifest" href="index.manifest.json">
 
 	</head>
-	<body>
-		<div id="mobile-bar">
-			<a class="m-btn" href="../" title="Voltar ao site">← Site</a>
-			<button class="m-btn" id="fs-btn" type="button" title="Tela cheia">⛶ Tela Cheia</button>
-			<button class="m-btn" id="install-pwa-btn" type="button" hidden>📲 Instalar App</button>
-		</div>
+	<body><div id="mobile-bar"><a class="m-btn" href="../">← Site</a><button class="m-btn" id="fs-btn" type="button">⛶ Tela Cheia</button><button class="m-btn" id="install-pwa-btn" type="button" hidden>📲 Instalar App</button></div><div id="pwa-update-banner" hidden>❖ Nova versão detectada — atualizando automaticamente...</div>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -148,7 +113,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1724316,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1737052,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -246,31 +211,62 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}).then(() => {
+				}).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
 
+	const LOCAL_VER_KEY = 'cidadela_pwa_version';
+	async function checkAutoUpdate() {
+		try {
+			const res = await fetch('../version.json?t=' + Date.now(), { cache: 'no-store' });
+			if (!res.ok) return;
+			const data = await res.json();
+			const remoteVer = String(data.version || '').trim();
+			if (!remoteVer) return;
+			const savedVer = localStorage.getItem(LOCAL_VER_KEY);
+			if (!savedVer) {
+				localStorage.setItem(LOCAL_VER_KEY, remoteVer);
+				return;
+			}
+			if (savedVer !== remoteVer) {
+				const banner = document.getElementById('pwa-update-banner');
+				if (banner) {
+					banner.textContent = '❖ Atualização v' + remoteVer + ' encontrada — atualizando automaticamente...';
+					banner.hidden = false;
+				}
+				localStorage.setItem(LOCAL_VER_KEY, remoteVer);
+				if ('caches' in window) {
+					const keys = await caches.keys();
+					await Promise.all(keys.map(k => caches.delete(k)));
+				}
+				if ('serviceWorker' in navigator) {
+					const regs = await navigator.serviceWorker.getRegistrations();
+					await Promise.all(regs.map(r => r.unregister()));
+				}
+				setTimeout(() => window.location.reload(), 900);
+			}
+		} catch (_) {}
+	}
+	checkAutoUpdate();
+	document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAutoUpdate(); });
+
 	if ('serviceWorker' in navigator) {
 		navigator.serviceWorker.register('index.service.worker.js').catch(() => {});
 	}
-
 	const fsBtn = document.getElementById('fs-btn');
 	if (fsBtn) {
 		fsBtn.addEventListener('click', async () => {
 			try {
 				if (!document.fullscreenElement) {
 					await document.documentElement.requestFullscreen();
-					if (screen.orientation && screen.orientation.lock) {
-						screen.orientation.lock('landscape').catch(() => {});
-					}
+					if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
 				} else {
 					await document.exitFullscreen();
 				}
 			} catch (_) {}
 		});
 	}
-
 	let deferredPrompt = null;
 	const installBtn = document.getElementById('install-pwa-btn');
 	window.addEventListener('beforeinstallprompt', (e) => {
