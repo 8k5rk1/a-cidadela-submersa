@@ -1,8 +1,8 @@
 {
-  "version": "1.4.0",
-  "build": "7",
-  "release_tag": "v1.4.0",
-  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.4.0/A-Cidadela-Submersa-Windows-v1.4.zip",
+  "version": "1.5.0",
+  "build": "8",
+  "release_tag": "v1.5.0",
+  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.5.0/A-Cidadela-Submersa-Windows-v1.5.zip",
   "web_url": "https://8k5rk1.github.io/a-cidadela-submersa/jogar/",
-  "notes": "História oficial completa (Prólogo cinematográfico + 4 Crônicas de Bronze + diálogos finais) e Final Jogável com Coração da Cidadela, 2 Finais, Créditos, Estatísticas e selo [ZERADO]!"
+  "notes": "Grades de arena que trancam durante lutas contra chefes, correção da barra de vida do boss ao morrer, botão USAR no celular só quando há interação e grande melhoria visual nos chefes e inimigos!"
 }
