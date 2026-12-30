@@ -1,8 +1,8 @@
 {
-  "version": "1.2.0",
-  "build": "4",
-  "release_tag": "v1.2.0",
-  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.2.0/A-Cidadela-Submersa-Windows-v1.2.zip",
+  "version": "1.2.1",
+  "build": "5",
+  "release_tag": "v1.2.1",
+  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.2.1/A-Cidadela-Submersa-Windows-v1.2.1.zip",
   "web_url": "https://8k5rk1.github.io/a-cidadela-submersa/jogar/",
-  "notes": "Plataformas escaláveis sem bater a cabeça, remapeamento com botões do Mouse, ataques direcionais com W/S configuráveis e botão de Curar com animação quando a barra está cheia."
+  "notes": "Escadaria completa de acesso à Galeria dos Corais (degraus de 75px + impulso ao sair da água), degraus de 90px nos Aquedutos e correção de glifos no menu de controles."
 }
