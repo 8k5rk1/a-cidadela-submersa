@@ -1,8 +1,8 @@
 {
-  "version": "1.5.1",
-  "build": "9",
-  "release_tag": "v1.5.1",
-  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.5.1/A-Cidadela-Submersa-Windows-v1.5.1.zip",
+  "version": "1.6.0",
+  "build": "10",
+  "release_tag": "v1.6.0",
+  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.6.0/A-Cidadela-Submersa-Windows-v1.6.0.zip",
   "web_url": "https://8k5rk1.github.io/a-cidadela-submersa/jogar/",
-  "notes": "Correcao definitiva das portas/grades das arenas de chefes: ao morrer na luta contra o Guardiao ou o Leviata, a grade reabre corretamente para voce entrar e tentar novamente sem travar!"
+  "notes": "Todos os 4 Farois Abissais agora estao no mapa (Cais Quebrado, Galeria dos Corais, Fossa do Guardiao e Santuario Abissal) para desbloquear o Final Verdadeiro + nova musica de fundo epica para Boss Fights com Fase 2 acelerada!"
 }
