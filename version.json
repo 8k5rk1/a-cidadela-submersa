@@ -1,8 +1,8 @@
 {
-  "version": "1.5.0",
-  "build": "8",
-  "release_tag": "v1.5.0",
-  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.5.0/A-Cidadela-Submersa-Windows-v1.5.zip",
+  "version": "1.5.1",
+  "build": "9",
+  "release_tag": "v1.5.1",
+  "windows_url": "https://github.com/8k5rk1/a-cidadela-submersa/releases/download/v1.5.1/A-Cidadela-Submersa-Windows-v1.5.1.zip",
   "web_url": "https://8k5rk1.github.io/a-cidadela-submersa/jogar/",
-  "notes": "Grades de arena que trancam durante lutas contra chefes, correção da barra de vida do boss ao morrer, botão USAR no celular só quando há interação e grande melhoria visual nos chefes e inimigos!"
+  "notes": "Correcao definitiva das portas/grades das arenas de chefes: ao morrer na luta contra o Guardiao ou o Leviata, a grade reabre corretamente para voce entrar e tentar novamente sem travar!"
 }
